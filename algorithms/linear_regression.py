@@ -7,6 +7,7 @@ class LinearRegression:
 
     Day 1: Class setup (__init__), forward pass (predict), MSE loss (mse_loss)
     Day 2: Gradient Descent training loop (fit) + loss history tracking
+    Day 3: MSE loss curve plotting (plot_loss_curve)
     """
 
     def __init__(self, learning_rate: float = 0.01, n_iterations: int = 1000):
@@ -104,6 +105,32 @@ class LinearRegression:
             self.bias -= self.learning_rate * db
 
         return self
+
+    def plot_loss_curve(self, save_path: str | None = None):
+        """
+        Plot the MSE loss over training iterations.
+
+        Parameters:
+            save_path: Optional file path to save the plot image (e.g. "plots/loss.png").
+                       If None, displays the plot interactively.
+        """
+        if not self.loss_history:
+            raise ValueError("No loss history found. Call fit() before plotting.")
+
+        import matplotlib.pyplot as plt
+
+        plt.figure(figsize=(8, 5))
+        plt.plot(self.loss_history)
+        plt.title("Linear Regression - MSE Loss Curve")
+        plt.xlabel("Iteration")
+        plt.ylabel("MSE Loss")
+        plt.grid(True)
+
+        if save_path is not None:
+            plt.savefig(save_path, dpi=150)
+            plt.close()
+        else:
+            plt.show()
 
 
 if __name__ == "__main__":
